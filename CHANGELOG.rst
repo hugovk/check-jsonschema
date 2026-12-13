@@ -10,6 +10,11 @@ Unreleased
 
 .. vendor-insert-here
 
+- Update vendored schemas: bitbucket-pipelines, buildkite, changie, circle-ci,
+  citation-file-format, cloudbuild, codecov, compose-spec, dependabot, github-actions,
+  github-discussion, github-issue-forms, github-workflows, gitlab-ci, meltano, mergify,
+  readthedocs, renovate, snapcraft, taskfile, travis, woodpecker-ci (2026-12-13)
+
 0.37.3
 ------
 

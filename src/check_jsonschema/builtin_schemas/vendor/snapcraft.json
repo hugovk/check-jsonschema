@@ -111,6 +111,9 @@
         "start-timeout": {
           "anyOf": [
             {
+              "description": "A duration string to be parsed by snapd.",
+              "examples": ["2s", "3m", "4ms", "5us", "6m7s8ms"],
+              "pattern": "^([0-9]+(ns|us|ms|s|m)){1,5}$",
               "type": "string"
             },
             {
@@ -125,6 +128,9 @@
         "stop-timeout": {
           "anyOf": [
             {
+              "description": "A duration string to be parsed by snapd.",
+              "examples": ["2s", "3m", "4ms", "5us", "6m7s8ms"],
+              "pattern": "^([0-9]+(ns|us|ms|s|m)){1,5}$",
               "type": "string"
             },
             {
@@ -139,6 +145,9 @@
         "watchdog-timeout": {
           "anyOf": [
             {
+              "description": "A duration string to be parsed by snapd.",
+              "examples": ["2s", "3m", "4ms", "5us", "6m7s8ms"],
+              "pattern": "^([0-9]+(ns|us|ms|s|m)){1,5}$",
               "type": "string"
             },
             {
@@ -167,6 +176,9 @@
         "restart-delay": {
           "anyOf": [
             {
+              "description": "A duration string to be parsed by snapd.",
+              "examples": ["2s", "3m", "4ms", "5us", "6m7s8ms"],
+              "pattern": "^([0-9]+(ns|us|ms|s|m)){1,5}$",
               "type": "string"
             },
             {
@@ -238,7 +250,7 @@
             }
           ],
           "default": null,
-          "description": "Determines how the service should restart when the snap refreshes.",
+          "description": "For an app, determines whether the snap can refresh when the app is still running. For a service, determines whether the service should restart when the snap refreshes.",
           "examples": ["restart"],
           "title": "Refresh-Mode"
         },
@@ -779,6 +791,19 @@
           "enum": ["app", "gadget", null],
           "title": "Type"
         },
+        "snapd-info": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SnapdInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Additional metadata for snapd snaps.",
+          "examples": ["{ubuntu-core-tracks: {'18': {latest: '18', fips-updates: 18-fips}}}"]
+        },
         "icon": {
           "anyOf": [
             {
@@ -867,9 +892,7 @@
         "assumes": {
           "description": "The minimum version of snapd and its features that the snap requires from the host.",
           "examples": ["[snapd2.66, common-data-dir]"],
-          "items": {
-            "type": "string"
-          },
+          "items": {},
           "title": "Assumes",
           "type": "array",
           "uniqueItems": true
@@ -1389,6 +1412,19 @@
           "enum": ["app", "gadget", null],
           "title": "Type"
         },
+        "snapd-info": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SnapdInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Additional metadata for snapd snaps.",
+          "examples": ["{ubuntu-core-tracks: {'18': {latest: '18', fips-updates: 18-fips}}}"]
+        },
         "icon": {
           "anyOf": [
             {
@@ -1453,9 +1489,7 @@
         "assumes": {
           "description": "The minimum version of snapd and its features that the snap requires from the host.",
           "examples": ["[snapd2.66, common-data-dir]"],
-          "items": {
-            "type": "string"
-          },
+          "items": {},
           "title": "Assumes",
           "type": "array",
           "uniqueItems": true
@@ -1650,6 +1684,7 @@
             }
           ],
           "default": null,
+          "deprecated": true,
           "description": "The Ubuntu Pro (formerly Ubuntu Advantage) services to enable when building the snap.",
           "examples": ["[esm-apps]"],
           "title": "Ua-Services"
@@ -1975,6 +2010,19 @@
           "enum": ["app", "gadget", null],
           "title": "Type"
         },
+        "snapd-info": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SnapdInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Additional metadata for snapd snaps.",
+          "examples": ["{ubuntu-core-tracks: {'18': {latest: '18', fips-updates: 18-fips}}}"]
+        },
         "icon": {
           "anyOf": [
             {
@@ -2039,9 +2087,7 @@
         "assumes": {
           "description": "The minimum version of snapd and its features that the snap requires from the host.",
           "examples": ["[snapd2.66, common-data-dir]"],
-          "items": {
-            "type": "string"
-          },
+          "items": {},
           "title": "Assumes",
           "type": "array",
           "uniqueItems": true
@@ -2236,6 +2282,7 @@
             }
           ],
           "default": null,
+          "deprecated": true,
           "description": "The Ubuntu Pro (formerly Ubuntu Advantage) services to enable when building the snap.",
           "examples": ["[esm-apps]"],
           "title": "Ua-Services"
@@ -2561,6 +2608,19 @@
           "enum": ["app", "gadget", null],
           "title": "Type"
         },
+        "snapd-info": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SnapdInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Additional metadata for snapd snaps.",
+          "examples": ["{ubuntu-core-tracks: {'18': {latest: '18', fips-updates: 18-fips}}}"]
+        },
         "icon": {
           "anyOf": [
             {
@@ -2615,9 +2675,7 @@
         "assumes": {
           "description": "The minimum version of snapd and its features that the snap requires from the host.",
           "examples": ["[snapd2.66, common-data-dir]"],
-          "items": {
-            "type": "string"
-          },
+          "items": {},
           "title": "Assumes",
           "type": "array",
           "uniqueItems": true
@@ -2812,6 +2870,7 @@
             }
           ],
           "default": null,
+          "deprecated": true,
           "description": "The Ubuntu Pro (formerly Ubuntu Advantage) services to enable when building the snap.",
           "examples": ["[esm-apps]"],
           "title": "Ua-Services"
@@ -3264,6 +3323,19 @@
           "enum": ["app", "gadget", null],
           "title": "Type"
         },
+        "snapd-info": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SnapdInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Additional metadata for snapd snaps.",
+          "examples": ["{ubuntu-core-tracks: {'18': {latest: '18', fips-updates: 18-fips}}}"]
+        },
         "icon": {
           "anyOf": [
             {
@@ -3352,9 +3424,7 @@
         "assumes": {
           "description": "The minimum version of snapd and its features that the snap requires from the host.",
           "examples": ["[snapd2.66, common-data-dir]"],
-          "items": {
-            "type": "string"
-          },
+          "items": {},
           "title": "Assumes",
           "type": "array",
           "uniqueItems": true
@@ -3883,6 +3953,19 @@
           "enum": ["app", "gadget", null],
           "title": "Type"
         },
+        "snapd-info": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SnapdInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Additional metadata for snapd snaps.",
+          "examples": ["{ubuntu-core-tracks: {'18': {latest: '18', fips-updates: 18-fips}}}"]
+        },
         "icon": {
           "anyOf": [
             {
@@ -3947,9 +4030,7 @@
         "assumes": {
           "description": "The minimum version of snapd and its features that the snap requires from the host.",
           "examples": ["[snapd2.66, common-data-dir]"],
-          "items": {
-            "type": "string"
-          },
+          "items": {},
           "title": "Assumes",
           "type": "array",
           "uniqueItems": true
@@ -4144,6 +4225,7 @@
             }
           ],
           "default": null,
+          "deprecated": true,
           "description": "The Ubuntu Pro (formerly Ubuntu Advantage) services to enable when building the snap.",
           "examples": ["[esm-apps]"],
           "title": "Ua-Services"
@@ -4478,6 +4560,19 @@
           "enum": ["app", "gadget", null],
           "title": "Type"
         },
+        "snapd-info": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SnapdInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Additional metadata for snapd snaps.",
+          "examples": ["{ubuntu-core-tracks: {'18': {latest: '18', fips-updates: 18-fips}}}"]
+        },
         "icon": {
           "anyOf": [
             {
@@ -4542,9 +4637,7 @@
         "assumes": {
           "description": "The minimum version of snapd and its features that the snap requires from the host.",
           "examples": ["[snapd2.66, common-data-dir]"],
-          "items": {
-            "type": "string"
-          },
+          "items": {},
           "title": "Assumes",
           "type": "array",
           "uniqueItems": true
@@ -4739,6 +4832,7 @@
             }
           ],
           "default": null,
+          "deprecated": true,
           "description": "The Ubuntu Pro (formerly Ubuntu Advantage) services to enable when building the snap.",
           "examples": ["[esm-apps]"],
           "title": "Ua-Services"
@@ -5064,6 +5158,19 @@
           "enum": ["app", "gadget", null],
           "title": "Type"
         },
+        "snapd-info": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SnapdInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Additional metadata for snapd snaps.",
+          "examples": ["{ubuntu-core-tracks: {'18': {latest: '18', fips-updates: 18-fips}}}"]
+        },
         "icon": {
           "anyOf": [
             {
@@ -5118,9 +5225,7 @@
         "assumes": {
           "description": "The minimum version of snapd and its features that the snap requires from the host.",
           "examples": ["[snapd2.66, common-data-dir]"],
-          "items": {
-            "type": "string"
-          },
+          "items": {},
           "title": "Assumes",
           "type": "array",
           "uniqueItems": true
@@ -5315,6 +5420,7 @@
             }
           ],
           "default": null,
+          "deprecated": true,
           "description": "The Ubuntu Pro (formerly Ubuntu Advantage) services to enable when building the snap.",
           "examples": ["[esm-apps]"],
           "title": "Ua-Services"
@@ -5515,6 +5621,26 @@
       },
       "required": ["build-on"],
       "title": "Platform",
+      "type": "object"
+    },
+    "SnapdInfo": {
+      "additionalProperties": false,
+      "description": "Snapcraft project snapd-info definition.",
+      "properties": {
+        "ubuntu-core-tracks": {
+          "additionalProperties": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "description": "The snapd track redirections for each Ubuntu Core version.",
+          "examples": ["{'18': {latest: '18', fips-updates: 18-fips}}"],
+          "title": "Ubuntu-Core-Tracks",
+          "type": "object"
+        }
+      },
+      "title": "SnapdInfo",
       "type": "object"
     },
     "Socket": {
@@ -5824,6 +5950,19 @@
           "title": "Type",
           "type": "string"
         },
+        "snapd-info": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SnapdInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Additional metadata for snapd snaps.",
+          "examples": ["{ubuntu-core-tracks: {'18': {latest: '18', fips-updates: 18-fips}}}"]
+        },
         "icon": {
           "anyOf": [
             {
@@ -5912,9 +6051,7 @@
         "assumes": {
           "description": "The minimum version of snapd and its features that the snap requires from the host.",
           "examples": ["[snapd2.66, common-data-dir]"],
-          "items": {
-            "type": "string"
-          },
+          "items": {},
           "title": "Assumes",
           "type": "array",
           "uniqueItems": true
@@ -6424,6 +6561,19 @@
           "title": "Type",
           "type": "string"
         },
+        "snapd-info": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SnapdInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Additional metadata for snapd snaps.",
+          "examples": ["{ubuntu-core-tracks: {'18': {latest: '18', fips-updates: 18-fips}}}"]
+        },
         "icon": {
           "anyOf": [
             {
@@ -6512,9 +6662,7 @@
         "assumes": {
           "description": "The minimum version of snapd and its features that the snap requires from the host.",
           "examples": ["[snapd2.66, common-data-dir]"],
-          "items": {
-            "type": "string"
-          },
+          "items": {},
           "title": "Assumes",
           "type": "array",
           "uniqueItems": true

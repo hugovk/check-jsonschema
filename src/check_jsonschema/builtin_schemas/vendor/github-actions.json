@@ -172,9 +172,21 @@
             },
             "oneOf": [
               {
+                "properties": {
+                  "run": true,
+                  "shell": true,
+                  "uses": false,
+                  "with": false
+                },
                 "required": ["run", "shell"]
               },
               {
+                "properties": {
+                  "run": false,
+                  "shell": false,
+                  "uses": true,
+                  "working-directory": false
+                },
                 "required": ["uses"]
               }
             ],
@@ -318,6 +330,7 @@
   "if": {
     "properties": {
       "runs": {
+        "type": "object",
         "properties": {
           "using": {
             "const": "composite"
